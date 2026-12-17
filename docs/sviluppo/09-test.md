@@ -20,6 +20,7 @@ Usano `node:test` e `node:assert`, senza librerie. `node --test` senza argomenti
 | `tests/unit/settings.test.mjs` | `normalizeSettings` e `mergeSettings` (solo campi vuoti, contatore più alto). |
 | `tests/unit/zip.test.mjs` | ZIP: CRC, scrittura e lettura, file rovinati; se `unzip` è installato verifica che lo legga. |
 | `tests/unit/dates.test.mjs` | Formati di data e ora. |
+| `tests/unit/quickscans.test.mjs` | Le scansioni rapide con un `localStorage` finto: la nota (si salva, si pulisce, si taglia a 500, si toglie), la nota che resta rileggendo lo stesso QR e dopo il taglio a 20 voci, dati rovinati, errore di scrittura. |
 | `tests/unit/geo.test.mjs` | `formatAddress`, messaggi di errore, richiesta a Nominatim (con un `fetch` finto). |
 | `tests/unit/sw.test.mjs` | `FILES` del service worker: esistono, e non ne manca nessuno ([Offline e pubblicazione](08-offline-e-pubblicazione.md)). |
 | `tests/unit/layers.test.mjs` | Ordine delle cartelle di `src/` e importazioni che trovano il file ([Architettura](01-architettura.md)). |
@@ -68,6 +69,7 @@ Node, **Playwright** installato per tutto il sistema (`run.sh` imposta `NODE_PAT
 | `pdf` | Un rapporto completo (4 apparecchi, materiali, 3 misure, foto, logo) in PDF come bozza e chiuso: testi, nome del file, pagine, prima pagina compatta, fasi della prova, foto per pagina. |
 | `send` | Email: condivisione (finta), `mailto`, destinatario copiato negli appunti, stato "Inviato" e ritorno a "Completato" dopo una modifica, assenza di destinatario, ripiego senza condivisione; il testo personale (anteprima, segnaposto toccati, avviso, ricaricamento, email inviata, ripristino). |
 | `folder` | La cartella di salvataggio: collegamento, copia, rinomina, permesso scaduto con coda, impostazioni, ripristino su telefono nuovo, eliminazione, foto rileggibili. |
+| `quick` | Scansioni rapide e la loro nota: scheda nota solo nelle scansioni rapide, salvataggio da solo (anche uscendo subito), prima riga nell'elenco, "Copia testo", ricaricamento, stesso QR che tiene la nota, nota svuotata, e nessuna nota nei rapporti. |
 | `settings-folder` | Scegliendo una cartella con impostazioni salvate: domanda, "No" non cambia niente, "Sì" carica ditta, email (anche il testo), logo e numerazione; contatore che non torna indietro; selettore annullato. |
 | `backup` | Backup ZIP e ripristino, con e senza foto; promemoria della home. |
 | `offline` | Cache piena, rete spenta, l'app si apre e lavora. |

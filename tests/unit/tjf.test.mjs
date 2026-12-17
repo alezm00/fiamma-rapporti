@@ -33,6 +33,15 @@ test('anteprima e testo da copiare', async () => {
     assert.ok(lines.some((l) => /^TF Temperatura fumi: 62,8 °C$/.test(l)), lines.join('\n'));
 });
 
+test('copia testo: la nota personale va in fondo, solo se c\'è', async () => {
+    const r = buildReport(await fixture('sample-10389.json.gz'));
+    const plain = reportToText(r);
+    assert.equal(reportToText(r, ''), plain);
+    assert.equal(reportToText(r, '   \n '), plain);
+    assert.equal(reportToText(r, '  Caldaia di Rossi\nseconda riga '), `${plain}\n\nNota: Caldaia di Rossi\nseconda riga`);
+    assert.ok(!plain.includes('Nota:'), 'la nota non c\'è in un testo senza nota');
+});
+
 test('fasi della prova: intervallo e durata separati', async () => {
     const r = buildReport(await fixture('sample-10389.json.gz'));
     const fasi = r.sections.find((s) => s.title === 'Fasi della prova').items;

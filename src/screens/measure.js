@@ -5,13 +5,17 @@ import * as nav from '../ui/nav.js';
 import * as store from '../data/store.js';
 import { buildReport, reportToText } from '../qr/tjf/index.js';
 import { formatDate } from '../lib/dates.js';
-import { getScan } from '../data/quickscans.js';
+import { getScan, setScanNote } from '../data/quickscans.js';
 import { CLS } from '../ui/classes.js';
 import { $, el, toast, debounce, keepAwake, releaseAwake, explainSaveError } from '../ui/util.js';
 
 let params = null;
 let doc = null; // il rapporto, se la misura è in un rapporto
 let measure = null;
+let scanId = null; // l'id della scansione rapida, se la misura è una scansione rapida (e non quella di un rapporto)
+
+// la nota della scansione rapida come è scritta ora (vuota se la misura è in un rapporto)
+const scanNote = () => (scanId ? $('m-scan-note').value : '');
 
 function renderReport(r, json) {
     $('r-title').textContent = r.title;
@@ -76,7 +80,7 @@ function renderReport(r, json) {
 
     $('btn-copy').onclick = async () => {
         try {
-            await navigator.clipboard.writeText(reportToText(r));
+            await navigator.clipboard.writeText(reportToText(r, scanNote()));
             toast('Copiato');
         } catch {
             toast('Copia non riuscita');
@@ -101,10 +105,22 @@ const saveLabel = debounce(async () => {
     }
 }, 300);
 
+// salva la nota della scansione rapida
+const saveNote = debounce(() => {
+    if (!scanId) return;
+    try {
+        setScanNote(scanId, $('m-scan-note').value);
+    } catch (e) {
+        console.error(e);
+        toast(`Nota non salvata: ${explainSaveError(e)}`, 'error');
+    }
+}, 300);
+
 export async function enter(p) {
     params = p;
     doc = null;
     measure = null;
+    scanId = null;
     let json;
     if (p.source === 'report') {
         doc = await store.getReport(p.reportId);
@@ -122,6 +138,9 @@ export async function enter(p) {
         return;
     }
     const inReport = !!measure;
+    scanId = inReport ? null : p.id;
+    $('m-scan-note-card').hidden = !scanId;
+    if (scanId) $('m-scan-note').value = getScan(scanId)?.note ?? '';
     $('m-label-card').hidden = !inReport;
     $('m-remove').hidden = !inReport;
     $('m-add').hidden = !inReport;
@@ -137,9 +156,11 @@ export async function enter(p) {
 
 export async function leave() {
     await saveLabel.flush();
+    saveNote.flush();
     releaseAwake();
     doc = null;
     measure = null;
+    scanId = null;
 }
 
 export function init() {
@@ -151,6 +172,7 @@ export function init() {
         markChips();
         saveLabel();
     });
+    $('m-scan-note').addEventListener('input', saveNote);
     $('m-chips').addEventListener('click', (e) => {
         const chip = e.target.closest('[data-label]');
         if (!chip) return;

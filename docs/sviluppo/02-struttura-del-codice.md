@@ -53,7 +53,7 @@ Per l'ordine delle dipendenze vedi [Architettura](01-architettura.md).
 | `src/data/store.js` | I rapporti: `createReport`, `saveReport`, `getReport`, `loadAll` / `listReports` / `listTrash`, `trashReport`, `restoreReport`, `purgeReport`, `purgeExpired`, `duplicate`, `close`, `markSent`, `importReport`; l'`events` `change`. |
 | `src/data/photos.js` | Foto e logo: `compressImage`, `addPhoto`, `listPhotos`, `removePhoto`, `photosForPdf`, `setLogo`, `getLogo`, `logoForPdf`, `importPhoto`, `importLogo`. |
 | `src/data/settings.js` | Impostazioni in `localStorage`: `loadSettings`, `saveSettings`, `updateSettings`, `normalizeSettings`, `mergeSettings`. |
-| `src/data/quickscans.js` | Le ultime 20 scansioni rapide in `localStorage`: `loadScans`, `getScan`, `addScan`, `removeScan`, `clearScans`. |
+| `src/data/quickscans.js` | Le ultime 20 scansioni rapide in `localStorage`, ognuna con una nota facoltativa: `loadScans`, `getScan`, `addScan`, `setScanNote`, `removeScan`, `clearScans`. |
 
 ## `src/pdf/` — il rapporto in PDF
 
@@ -99,8 +99,8 @@ Ogni schermata esporta `init()` (una volta, collega i pulsanti), `enter(params)`
 |---|---|
 | `src/screens/home.js` | Elenco: ricerca, filtri per stato e anno, mesi, 50 righe alla volta, promemoria della copia di sicurezza, scarto delle bozze vuote. |
 | `src/screens/scan.js` | Fotocamera, "Da foto", "Importa file"; due modi: `quick` e `attach` (aggiunge la misura a un rapporto). |
-| `src/screens/measure.js` | Valori di una misura, grandi; etichetta (Prima / Dopo), copia, rimozione. |
-| `src/screens/quick.js` | Elenco delle scansioni rapide. |
+| `src/screens/measure.js` | Valori di una misura, grandi; etichetta (Prima / Dopo), copia, rimozione; per una scansione rapida la scheda **Nota** (salvata da sola). |
+| `src/screens/quick.js` | Elenco delle scansioni rapide (con la prima riga della nota). |
 | `src/screens/trash.js` | Cestino: ripristina, elimina per sempre, svuota. |
 | `src/screens/settings.js` | Impostazioni: ditta, logo, numerazione, email, cartella di salvataggio, backup. |
 | `src/screens/settings-mail.js` | La scheda "Testo dell'email": oggetto e messaggio, segnaposto da toccare, anteprima con un rapporto d'esempio, ripristino (`initMail`, `fillMail`, `readMail`). |

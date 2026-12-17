@@ -66,6 +66,7 @@ export const CLS = {
     historyTitle: 'text-[.88rem] font-bold text-white',
     historyMeta: 'font-mono text-[.7rem] text-muted',
     historyVals: 'max-w-full overflow-hidden font-mono text-[.76rem] text-ellipsis whitespace-nowrap text-accent tabular-nums',
+    historyNote: 'max-w-full overflow-hidden text-[.76rem] text-ellipsis whitespace-nowrap text-soft',
     historyDel: 'btn w-9 flex-none bg-field px-0 text-[.95rem] text-err-fg',
 
     // intestazione del risultato

@@ -34,7 +34,7 @@ Mostra i valori **grandi**, pensati per ricopiarli a mano (e lo schermo resta ac
 - il titolo (per esempio *Media (UNI 10389-1)*), la data e le informazioni principali (combustibile, O₂ di riferimento, CO₂ max);
 - una **tabella** con una riga per valore: sigla (TF, O₂, CO…), nome, valore e unità. Con più colonne (Media, Min, Max) ogni riga ne ha una per colonna;
 - sezioni richiudibili con il resto: **Fasi della prova** (aperta di default), **Risultati**, **Dati prova**, **Strumento** (nome e numero di serie)… e **Dati grezzi (JSON)** per i curiosi;
-- **Copia testo**: mette i valori negli appunti, in testo semplice.
+- **Copia testo**: mette i valori negli appunti, in testo semplice (per una scansione rapida con una nota, anche la nota, in fondo).
 
 Un valore non misurato compare come `----`.
 
@@ -59,4 +59,16 @@ Le misure **dello stesso tipo** e con **una sola colonna di valori** (per esempi
 
 Dalla home: **Scansione rapida** legge un QR **senza creare un rapporto**: ti mostra i valori da ricopiare e li tiene nell'elenco **Scansioni rapide**, che conserva le **ultime 20** letture. Rileggere lo stesso QR lo porta in cima senza duplicarlo.
 
-L'elenco (pulsante **Scansioni rapide**) mostra per ognuna il titolo, la data e i primi valori; tocchi per riaprirla, **✕** per eliminarla (con conferma), **Cancella tutto** per svuotare. Non hanno dati del cliente né foto e **non fanno parte di nessun rapporto**.
+L'elenco (pulsante **Scansioni rapide**) mostra per ognuna il titolo, la data, i primi valori e, se l'hai scritta, la prima riga della **nota**; tocchi per riaprirla, **✕** per eliminarla (con conferma), **Cancella tutto** per svuotare. Non hanno dati del cliente né foto e **non fanno parte di nessun rapporto**.
+
+### La nota
+
+Aprendo una scansione rapida, sotto i valori c'è il campo **Nota**: scrivi due righe per ricordare a cosa si riferisce la lettura ("Caldaia del signor Rossi, dopo la pulizia"). Si **salva da sola** e resta dentro quella scansione:
+
+- nell'elenco compare la prima riga della nota, sotto i valori;
+- **Copia testo** la mette in fondo al testo copiato ("Nota: …");
+- se rileggi lo stesso QR la nota **resta**; se la svuoti sparisce;
+- è lunga al massimo **500 caratteri**;
+- **non entra in nessun rapporto**: una misura dentro un rapporto non ha questo campo (ha l'etichetta *Prima / Dopo*), e una scansione rapida non diventa mai parte di un rapporto.
+
+Non va confusa con la riga "Note:" in alto, sotto il titolo della misura: quella la scrive l'analizzatore e viene dal QR.

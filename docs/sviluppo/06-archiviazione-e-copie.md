@@ -41,7 +41,9 @@ Chi vuole reagire (oggi `src/backup/folder/index.js`) ascolta l'evento: nessun m
 
 ## Scansioni rapide (`src/data/quickscans.js`)
 
-Ultime 20 letture in `localStorage` (`testoqr.scans`): `{ id, savedAt, json }`. L'`id` è l'`uuid` della misura oppure un hash FNV-1a del JSON; rileggere lo stesso QR porta la voce in cima senza duplicarla. Non hanno dati del cliente né foto.
+Ultime 20 letture in `localStorage` (`testoqr.scans`): `{ id, savedAt, json, note? }`. L'`id` è l'`uuid` della misura oppure un hash FNV-1a del JSON; rileggere lo stesso QR porta la voce in cima senza duplicarla. Non hanno dati del cliente né foto.
+
+`note` è la **nota personale** dell'utente (`setScanNote(id, testo)`, schermata `src/screens/measure.js`, modo scansione rapida): senza spazi ai bordi, al massimo `NOTE_MAX` (500) caratteri, e un testo vuoto **toglie** il campo. È facoltativa: le voci senza nota restano valide, e una `note` che non è un testo si ignora in lettura. `addScan` la **conserva** quando si rilegge lo stesso QR. La nota vive solo qui: non è un campo del rapporto, e le scansioni rapide non entrano nei backup né nella cartella di salvataggio. Se la memoria non lascia scrivere, `setScanNote` lancia l'errore e la schermata lo mostra ("Nota non salvata: …").
 
 ## La cartella di salvataggio (`src/backup/folder/`)
 

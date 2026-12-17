@@ -84,7 +84,8 @@ export function buildReport(tjf) {
 }
 
 // Testo semplice (per "Copia")
-export function reportToText(r) {
+// note: una nota personale da mettere in fondo (le scansioni rapide), se c'è
+export function reportToText(r, note = '') {
     const lines = [r.title];
     if (r.start) lines.push(formatDate(r.start));
     for (const h of r.header) lines.push(`${h.label}: ${h.value}`);
@@ -93,6 +94,7 @@ export function reportToText(r) {
         const vals = r.columns.map((c) => (row.cells[c] ?? '') + (c && r.columns.length > 1 ? ` (${c})` : '')).join('  ');
         lines.push(`${row.short ? row.short + ' ' : ''}${row.short === row.label ? '' : row.label}: ${vals} ${row.unit}`.replace(/\s+$/, '').replace(/ {2,}/g, ' '));
     }
+    if (note.trim()) lines.push('', `Nota: ${note.trim()}`);
     return lines.join('\n');
 }
 

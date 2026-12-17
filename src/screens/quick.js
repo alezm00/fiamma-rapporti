@@ -27,6 +27,7 @@ function render() {
         open.append(el('span', CLS.historyMeta, [formatDate(report.start || new Date(entry.savedAt)), fuel?.value].filter(Boolean).join(' · ')));
         const vals = topValues(report);
         if (vals) open.append(el('span', CLS.historyVals, vals));
+        if (entry.note) open.append(el('span', CLS.historyNote, entry.note.split('\n')[0])); // la prima riga della nota
         open.addEventListener('click', () => nav.go('measure', { source: 'quick', id: entry.id }));
 
         const del = el('button', CLS.historyDel, '✕');
